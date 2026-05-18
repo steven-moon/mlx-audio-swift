@@ -61,7 +61,13 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ml-explore/mlx-swift.git", .upToNextMajor(from: "0.30.6")),
-        .package(url: "https://github.com/ml-explore/mlx-swift-lm.git", .upToNextMajor(from: "3.31.3")),
+        // PocketCloud overlay: redirect mlx-swift-lm to the steven-moon fork so
+        // the SwiftPM graph in the parent workspace resolves to a single
+        // package (upstream URL would be a graph conflict). Pinned by semver
+        // tag — under Swift 6.2 SwiftPM, tag-based requirements unify cleanly
+        // across multiple manifests, while `revision:` pins collide even when
+        // SHAs match. Branch on the fork: `fix/gemma4-keqv-and-moe`.
+        .package(url: "https://github.com/steven-moon/mlx-swift-lm.git", exact: "3.31.3-pc.1"),
         .package(url: "https://github.com/huggingface/swift-transformers.git", .upToNextMajor(from: "1.1.6")),
         .package(url: "https://github.com/huggingface/swift-huggingface.git", .upToNextMajor(from: "0.8.1"))
     ],
